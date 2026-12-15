@@ -1,0 +1,22 @@
+# Render Blueprint for the Mnet control server.
+# The server keeps its networks and devices on the disk, so they survive restarts.
+services:
+  - type: web
+    name: mnet-control
+    runtime: docker
+    repo: https://github.com/MaisySen/mnet-control-deploy
+    branch: main
+    region: singapore
+    plan: starter
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: mnet-control-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      # Values are set in the Render dashboard and are never stored in this file.
+      - key: MNET_ADMIN_PASSWORD
+        sync: false
+      - key: MNET_COMMIT
+        sync: false
