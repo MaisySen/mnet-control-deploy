@@ -1,6 +1,6 @@
 # Prepared only. Pushing this into the deploy repository triggers deployment.
 FROM golang:1.26.12-bookworm AS build
-ARG MNET_COMMIT=a2f8847a39db51d45f109f14cb237ead70e65d79
+ARG MNET_COMMIT=16ffe0d37dc2ebeaf66b83788b61d35100327ac8
 WORKDIR /src
 RUN git clone --no-checkout https://github.com/MaisySen/Mnet.git . \
     && git checkout --detach "${MNET_COMMIT}" \
@@ -13,4 +13,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 COPY --from=build /out/mnet-control /usr/local/bin/mnet-control
 ENV PORT=10000
 EXPOSE 10000
-CMD ["sh", "-c", "exec /usr/local/bin/mnet-control -listen :${PORT} -data /tmp/mnet-control.json -default-network fintex -base-url https://mnet-control.onrender.com"]
+CMD ["sh", "-c", "exec /usr/local/bin/mnet-control -listen :${PORT} -data /tmp/mnet-control.json -default-network fintex -base-url https://mnet-control.onrender.com -state-store multies -multies-url https://multies.si -state-scope mnet-control.onrender.com"]
