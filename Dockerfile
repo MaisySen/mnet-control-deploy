@@ -1,6 +1,6 @@
 # Prepared only. Pushing this into the deploy repository triggers deployment.
 FROM golang:1.26.12-bookworm AS build
-ARG MNET_COMMIT=4d80196a943cf48ea88283b6cd81b04d5a75a1c8
+ARG MNET_COMMIT=78c965bbe117afd6d962353364313154139ef735
 WORKDIR /src
 RUN git clone --no-checkout https://github.com/MaisySen/Mnet.git . \
     && git checkout --detach "${MNET_COMMIT}" \
